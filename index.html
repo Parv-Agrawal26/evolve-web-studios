@@ -1011,6 +1011,8 @@
       .pricing-grid,.testimonials-grid{grid-template-columns:1fr 1fr}
     }
     @media(max-width:700px){
+      .project[style*="grid-column"] video{height:100svh;object-fit:cover;}
+      .waffaloo-video{width:100%!important;height:auto!important;}
       .links,.nav-cta{display:none}.menu{display:block}.mobile-nav.open{display:flex}
       .mobile-nav{position:absolute;top:80px;left:0;right:0;background:#070a0f;border-bottom:1px solid var(--line);padding:15px 4vw 25px;flex-direction:column;gap:3px}
       .mobile-nav a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06)}
@@ -1286,7 +1288,9 @@
   <div class="section-head"><div><div class="label">Selected concepts</div><h2>Work with a<br>purpose.</h2></div><p>These concept projects demonstrate the direction and quality Evolve brings to local businesses. Real client work will be added here as the studio grows.</p></div>
   <div class="work-grid">
     <article class="project" data-title="Waffaloo" data-text="A premium waffle brand concept — handcrafted flavours, live cart catering and 8 city locations. The site leads with appetite appeal, a curated menu, and a catering CTA that converts event enquiries." data-url="https://waffaloo.evolvewebstudios.in/" style="grid-column:1/-1">
-      <img src="assets/waffaloo.png" alt="Waffaloo project preview" style="width:100%;height:auto;display:block;">
+      <video autoplay muted loop playsinline class="waffaloo-video" style="width:100%;height:auto;display:block;">
+        <source src="https://res.cloudinary.com/dq9lvxqef/video/upload/v1792122457/waffaloo_odhcwq.mp4" type="video/mp4">
+      </video>
       <div class="project-info"><div><h3>Waffaloo</h3><p>Food &amp; beverage concept · India</p></div><span class="project-arrow">↗</span></div>
     </article>
     <article class="project" data-title="Daastaan" data-text="An editorial dining-room concept for an imagined New Delhi restaurant, bringing its food stories, menu, atmosphere and table reservations together in one immersive experience. This is a fictional demo; reservations and enquiries are not sent." data-url="https://evolvewebstudios.in/work/daastaan/">
