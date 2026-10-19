@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found · Evolve Web Studios</title>
+  <meta name="robots" content="noindex,follow">
+  <meta property="og:title" content="404 — Page Not Found · Evolve Web Studios">
+  <meta property="og:description" content="The page you were looking for doesn't exist. Head back to Evolve Web Studios.">
+  <meta property="og:url" content="https://evolvewebstudios.in/404.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://evolvewebstudios.in/assets/evolve-logo.png">
+  <link rel="preload" href="assets/evolve-logo-tnsp.png" as="image">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#05070b; --text:#f5f8fc; --muted:#9aa6b6; --dim:#667486;
+      --line:rgba(255,255,255,.09); --blue:#16bfff; --blue2:#6cddff;
+      --max:1180px; --radius:16px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      background:var(--bg);color:var(--text);
+      font-family:"DM Sans",Arial,sans-serif;
+      line-height:1.6;overflow-x:hidden;
+    }
+
+    /* ── ambient background ── */
+    .bg-glow{
+      position:fixed;inset:0;z-index:0;pointer-events:none;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 10%, rgba(22,191,255,.13), transparent),
+        radial-gradient(ellipse 40% 40% at 10% 70%, rgba(30,88,255,.08), transparent);
+    }
+
+    /* ── grid floor ── */
+    .bg-grid{
+      position:fixed;bottom:0;left:-20%;right:-20%;height:50%;z-index:0;pointer-events:none;
+      background:
+        repeating-linear-gradient(90deg,rgba(22,191,255,.04) 0,rgba(22,191,255,.04) 1px,transparent 1px,transparent 55px),
+        repeating-linear-gradient(0deg,rgba(22,191,255,.04) 0,rgba(22,191,255,.04) 1px,transparent 1px,transparent 55px);
+      transform:perspective(500px) rotateX(60deg) scaleX(1.5);
+      transform-origin:50% 100%;
+      mask-image:linear-gradient(to top,rgba(0,0,0,.35) 0%,rgba(0,0,0,.1) 60%,transparent 100%);
+      -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.35) 0%,rgba(0,0,0,.1) 60%,transparent 100%);
+      overflow:hidden;
+    }
+
+    /* ── scroll bar ── */
+    .scroll-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--blue2));z-index:999;animation:loadBar 1.8s ease forwards;}
+    @keyframes loadBar{0%{width:0}60%{width:72%}100%{width:100%}}
+
+    /* ── header ── */
+    header{
+      position:fixed;top:0;left:0;right:0;z-index:50;
+      background:rgba(5,7,11,.78);backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--line);
+    }
+    nav{
+      width:min(var(--max),92vw);margin:auto;
+      height:80px;display:flex;align-items:center;justify-content:space-between;
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-family:"Space Grotesk";font-weight:700;letter-spacing:2.5px;color:var(--text);text-decoration:none}
+    .brand img{width:80px;height:80px;object-fit:contain}
+    .nav-cta{
+      display:inline-flex;align-items:center;gap:8px;
+      border:1px solid rgba(108,221,255,.35);border-radius:9px;
+      padding:10px 16px;font-size:13px;font-weight:700;color:var(--text);
+      text-decoration:none;transition:.2s;
+    }
+    .nav-cta:hover{background:rgba(22,191,255,.08);border-color:rgba(108,221,255,.65)}
+
+    /* ── main stage ── */
+    main{
+      position:relative;z-index:1;
+      min-height:100vh;
+      display:flex;align-items:center;justify-content:center;
+      padding:100px 20px 120px;
+    }
+    .stage{
+      text-align:center;
+      display:flex;flex-direction:column;align-items:center;
+      gap:0;
+    }
+
+    /* ── giant 404 ── */
+    .four-o-four{
+      position:relative;
+      font-family:"Space Grotesk",Arial,sans-serif;
+      font-size:clamp(140px,22vw,260px);
+      font-weight:700;
+      line-height:.9;
+      letter-spacing:-.06em;
+      /* hollow stroke */
+      color:transparent;
+      -webkit-text-stroke:1.5px rgba(108,221,255,.25);
+      user-select:none;
+      animation:fadeUp .7s ease both;
+    }
+    /* glowing filled overlay via clip */
+    .four-o-four::before{
+      content:"404";
+      position:absolute;inset:0;
+      background:linear-gradient(160deg,#fff 10%,#9eeaff 45%,#13bdf5 85%);
+      -webkit-background-clip:text;background-clip:text;
+      color:transparent;
+      -webkit-text-stroke:0;
+      opacity:.12;
+    }
+    /* scanline flicker */
+    .four-o-four::after{
+      content:"";
+      position:absolute;inset:0;
+      background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(22,191,255,.03) 4px);
+      pointer-events:none;
+      animation:scanlines 6s linear infinite;
+    }
+    @keyframes scanlines{0%{background-position:0 0}100%{background-position:0 200px}}
+
+    /* ── glitch digits ── */
+    .glitch-wrap{position:relative;display:inline-block}
+    .glitch-wrap .g1,.glitch-wrap .g2{
+      position:absolute;inset:0;
+      font-family:"Space Grotesk",Arial,sans-serif;
+      font-size:inherit;font-weight:700;line-height:.9;letter-spacing:-.06em;
+      color:transparent;-webkit-text-stroke:1.5px rgba(108,221,255,.25);
+      pointer-events:none;
+    }
+    .glitch-wrap .g1{
+      color:rgba(22,191,255,.18);-webkit-text-stroke:0;
+      animation:glitch1 4s infinite;clip-path:polygon(0 20%,100% 20%,100% 40%,0 40%);
+    }
+    .glitch-wrap .g2{
+      color:rgba(255,80,120,.12);-webkit-text-stroke:0;
+      animation:glitch2 4s infinite;clip-path:polygon(0 60%,100% 60%,100% 75%,0 75%);
+    }
+    @keyframes glitch1{
+      0%,90%,100%{transform:translate(0)}
+      92%{transform:translate(-6px,2px)}
+      94%{transform:translate(5px,-1px)}
+      96%{transform:translate(-3px,0)}
+    }
+    @keyframes glitch2{
+      0%,88%,100%{transform:translate(0)}
+      90%{transform:translate(5px,-2px)}
+      93%{transform:translate(-4px,1px)}
+      96%{transform:translate(2px,0)}
+    }
+
+    /* ── label chip ── */
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(22,191,255,.07);border:1px solid rgba(108,221,255,.22);
+      border-radius:100px;padding:6px 14px;
+      font-size:11px;font-weight:700;letter-spacing:1.6px;
+      color:var(--blue2);text-transform:uppercase;
+      margin-top:28px;
+      animation:fadeUp .7s .1s ease both;
+    }
+    .chip-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue);animation:pulse 2s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+    /* ── headline ── */
+    .headline{
+      font-family:"Space Grotesk",Arial,sans-serif;
+      font-size:clamp(26px,4vw,42px);
+      font-weight:600;letter-spacing:-.04em;
+      margin-top:20px;line-height:1.1;
+      animation:fadeUp .7s .18s ease both;
+    }
+    .headline span{
+      background:linear-gradient(100deg,#fff 15%,#9eeaff 55%,#13bdf5);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+
+    /* ── sub ── */
+    .sub{
+      max-width:440px;color:var(--muted);font-size:15px;
+      margin-top:14px;line-height:1.7;
+      animation:fadeUp .7s .26s ease both;
+    }
+
+    /* ── terminal card ── */
+    .terminal{
+      margin-top:32px;
+      width:min(420px,90vw);
+      background:rgba(8,13,19,.85);
+      border:1px solid rgba(108,221,255,.18);
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 40px rgba(22,191,255,.05);
+      backdrop-filter:blur(14px);
+      animation:fadeUp .7s .34s ease both;
+      text-align:left;
+    }
+    .terminal-bar{
+      height:38px;display:flex;align-items:center;gap:7px;
+      padding:0 14px;border-bottom:1px solid rgba(255,255,255,.07);
+      background:rgba(255,255,255,.025);
+    }
+    .t-dot{width:10px;height:10px;border-radius:50%}
+    .t-dot:nth-child(1){background:#ff5f57}
+    .t-dot:nth-child(2){background:#febc2e}
+    .t-dot:nth-child(3){background:#28c840}
+    .terminal-body{padding:18px 20px;font-family:"DM Sans",monospace;font-size:13px;line-height:1.9}
+    .t-line{display:flex;gap:10px}
+    .t-prompt{color:rgba(108,221,255,.5);flex-shrink:0}
+    .t-cmd{color:#c8d8e8}
+    .t-out{color:var(--dim);padding-left:20px}
+    .t-err{color:rgba(255,100,100,.7);padding-left:20px}
+    .t-ok{color:rgba(50,210,120,.8);padding-left:20px}
+    .cursor{display:inline-block;width:8px;height:14px;background:var(--blue2);vertical-align:middle;animation:blink .9s step-end infinite;margin-left:2px}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+    /* ── actions ── */
+    .actions{
+      display:flex;flex-wrap:wrap;gap:12px;justify-content:center;
+      margin-top:32px;
+      animation:fadeUp .7s .42s ease both;
+    }
+    .btn{
+      display:inline-flex;align-items:center;gap:9px;
+      border:1px solid var(--line);border-radius:9px;padding:13px 20px;
+      font-size:13px;font-weight:700;cursor:pointer;
+      text-decoration:none;color:var(--text);
+      transition:transform .2s,box-shadow .2s,border-color .2s,background .2s;
+    }
+    .btn-primary{background:#f4f7fa;color:#071019;border-color:#f4f7fa}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 45px rgba(22,191,255,.18)}
+    .btn-secondary:hover{transform:translateY(-3px);border-color:rgba(108,221,255,.45);background:rgba(22,191,255,.05)}
+
+    /* ── quick links ── */
+    .quick{
+      display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+      margin-top:22px;
+      animation:fadeUp .7s .5s ease both;
+    }
+    .quick a{
+      font-size:12px;color:var(--dim);text-decoration:none;
+      padding:5px 12px;border:1px solid rgba(255,255,255,.07);border-radius:100px;
+      transition:.2s;
+    }
+    .quick a:hover{color:var(--blue2);border-color:rgba(108,221,255,.3)}
+
+    /* ── footer ── */
+    footer{
+      position:fixed;bottom:0;left:0;right:0;z-index:10;
+      padding:16px 0;border-top:1px solid var(--line);
+      background:rgba(5,7,11,.7);backdrop-filter:blur(12px);
+    }
+    .footer-inner{
+      width:min(var(--max),92vw);margin:auto;
+      display:flex;justify-content:space-between;align-items:center;
+      color:#657184;font-size:12px;flex-wrap:wrap;gap:8px;
+    }
+    .social-links{display:flex;gap:14px;align-items:center}
+    .social-links a{display:flex;align-items:center;opacity:.5;transition:opacity .2s,transform .2s}
+    .social-links a:hover{opacity:1;transform:translateY(-2px)}
+    .social-links img{width:18px;height:18px;display:block}
+    .footer-links{display:flex;gap:18px}
+    .footer-links a{color:#657184;text-decoration:none;transition:.2s}
+    .footer-links a:hover{color:white}
+
+    /* ── shared animation ── */
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(22px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    @media(max-width:600px){
+      .brand span{display:none}
+      .four-o-four{font-size:clamp(110px,30vw,160px)}
+      .terminal{display:none}
+      .footer-inner{justify-content:center}
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<div class="scroll-bar"></div>
+
+<header>
+  <nav>
+    <a class="brand" href="index.html" aria-label="Evolve Web Studios home">
+      <img src="assets/evolve-logo-tnsp.png" alt="Evolve Web Studios" loading="eager">
+      <span>EVOLVE WEB STUDIOS</span>
+    </a>
+    <a class="nav-cta" href="index.html#contact">Start a project ↗</a>
+  </nav>
+</header>
+
+<main>
+  <div class="stage">
+
+    <div class="glitch-wrap">
+      <div class="four-o-four">404</div>
+      <div class="g1">404</div>
+      <div class="g2">404</div>
+    </div>
+
+    <div class="chip">
+      <span class="chip-dot"></span>
+      Error · Page not found
+    </div>
+
+    <h1 class="headline">
+      This page didn't<br><span>evolve.</span>
+    </h1>
+
+    <p class="sub">
+      The page you're looking for has moved, been removed, or never existed.
+      Let's get you somewhere that actually works.
+    </p>
+
+    <div class="terminal" aria-hidden="true">
+      <div class="terminal-bar">
+        <span class="t-dot"></span>
+        <span class="t-dot"></span>
+        <span class="t-dot"></span>
+      </div>
+      <div class="terminal-body">
+        <div class="t-line"><span class="t-prompt">$</span><span class="t-cmd">GET /this-page</span></div>
+        <div class="t-err">→ 404 Not Found</div>
+        <div class="t-line" style="margin-top:6px"><span class="t-prompt">$</span><span class="t-cmd">diagnose --reason</span></div>
+        <div class="t-out">Page may have moved or never existed.</div>
+        <div class="t-line" style="margin-top:6px"><span class="t-prompt">$</span><span class="t-cmd">suggest --fix</span></div>
+        <div class="t-ok">→ Return home or start a new project.</div>
+        <div class="t-line" style="margin-top:6px"><span class="t-prompt">$</span><span class="t-cmd"><span class="cursor"></span></span></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a href="index.html" class="btn btn-primary">← Back to home</a>
+      <a href="index.html#contact" class="btn btn-secondary">Start a project ↗</a>
+    </div>
+
+    <nav class="quick" aria-label="Quick links">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 Evolve Web Studios</span>
+    <div class="social-links">
+      <a href="https://www.instagram.com/evolvewebstudios/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/Instagram.svg" alt="Instagram"></a>
+      <a href="https://wa.me/919286505879?text=Hi%20Evolve%20Web%20Studios%2C%20I%20want%20to%20discuss%20my%20project." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="assets/WhatsApp.svg" alt="WhatsApp"></a>
+      <a href="https://www.youtube.com/@EvolveWebStudios" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="assets/Youtube.svg" alt="YouTube"></a>
+      <a href="https://www.facebook.com/people/Evolve-Web-Studios/61595329559064/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="assets/Facebook.svg" alt="Facebook"></a>
+      <a href="https://www.linkedin.com/company/evolve-web-studios" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="assets/LinkedIN.svg" alt="LinkedIn"></a>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
